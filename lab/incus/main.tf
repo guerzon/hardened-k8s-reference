@@ -35,7 +35,7 @@ resource "incus_instance" "nodes" {
         }
       ]
       packages = ["qemu-guest-agent", "ssh"]
-      runcmd = [["systemctl", "enable", "ssh"]]
+      runcmd   = [["systemctl", "enable", "ssh"]]
     })}"
   }
 
