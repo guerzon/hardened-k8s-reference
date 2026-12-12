@@ -6,11 +6,12 @@ This is a reference Kubernetes platform with security defaults builtin.
 
 | Layer | Implementation |
 |---|---|
-| Bootstrap hosts | OpenTofu, incus |
+| Lab infrastructure | OpenTofu, Incus VMs (QEMU), Ubuntu 26.04 |
+| OS hardening | Ansible (original roles) |
 
 ## Prerequisites
 
-`incus`:
+Incus:
 
 ```bash
 incus admin init
@@ -33,15 +34,47 @@ sudo ufw route allow in on kubeadm
 sudo ufw route allow out on kubeadm
 ```
 
-## OpenTofu
+OpenTofu:
 
-OpenTofu: <https://opentofu.org/docs/intro/install/deb/>
+Debian installation: <https://opentofu.org/docs/intro/install/deb/>
 
-Snapshot:
+### Ansible
 
 ```bash
-incus snapshot create controlplane-1 snapshot-20261212-001
-incus snapshot create worker-1 snapshot-20261212-001
-incus snapshot create worker-2 snapshot-20261212-001
-incus info <vm name>
+# if running on Debian:
+sudo apt install python3-venv python3-pip
+
+# in a virtual environment:
+pip install -r requirements.txt
 ```
+
+## Quick start
+ 
+1. Create the lab environment:
+ 
+    ```bash
+    cd lab/incus && tofu init && tofu apply
+    ```
+ 
+2. Take a baseline snapshot of each VM:
+
+    ```bash
+    incus snapshot create controlplane-1 snapshot-20261212-001
+    incus snapshot create worker-1 snapshot-20261212-001
+    incus snapshot create worker-2 snapshot-20261212-001
+    ```
+
+3. Setup Ansible:
+ 
+   ```bash
+   cd ansible
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.lock.txt
+   ansible-galaxy collection install -r requirements.yml
+   ```
+
+4. Build everything (OS hardening):
+ 
+   ```bash
+   ansible-playbook playbooks/site.yml
+   ```

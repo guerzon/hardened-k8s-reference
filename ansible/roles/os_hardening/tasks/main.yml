@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/os_hardening
+- name: Print hostname
+  ansible.builtin.command:
+    cmd: hostnamectl
+  changed_when: false

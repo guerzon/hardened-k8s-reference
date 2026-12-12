@@ -1,0 +1,7 @@
+---
+- name: Run OS hardening
+  hosts: all
+  become: true
+  gather_facts: true
+  roles:
+    - os_hardening

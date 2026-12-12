@@ -13,7 +13,7 @@ resource "incus_instance" "nodes" {
     "cloud-init.user-data" = "#cloud-config\n${yamlencode({
       users = [
         {
-          name                = "ubuntu"
+          name                = var.ssh_user
           groups              = ["sudo"]
           shell               = "/bin/bash"
           sudo                = "ALL=(ALL) NOPASSWD:ALL"
