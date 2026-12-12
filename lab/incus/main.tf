@@ -1,19 +1,5 @@
-locals {
-  instances = merge([
-    for role, pool in var.node_pools : {
-      for index in range(pool.count) :
-      "${role}-${index + 1}" => {
-        role   = role
-        cpu    = pool.cpu
-        memory = pool.memory
-        disk   = pool.disk
-      }
-    }
-  ]...)
-}
-
 resource "incus_instance" "nodes" {
-  for_each = local.instances
+  for_each = var.nodes
 
   name  = each.key
   image = var.image
@@ -37,6 +23,15 @@ resource "incus_instance" "nodes" {
       packages = ["qemu-guest-agent", "ssh"]
       runcmd   = [["systemctl", "enable", "ssh"]]
     })}"
+  }
+
+  device {
+    name = "eth0"
+    type = "nic"
+    properties = {
+      network        = incus_network.kubeadm.name
+      "ipv4.address" = each.value.ip
+    }
   }
 
   device {
