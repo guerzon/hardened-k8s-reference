@@ -50,3 +50,8 @@ variable "ssh_public_key" {
     error_message = "ssh_public_key must be an SSH public key."
   }
 }
+
+variable "network_address" {
+  description = "Network address and mask for the Incus network"
+  type        = string
+}
