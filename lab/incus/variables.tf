@@ -4,40 +4,14 @@ variable "image" {
   default     = "images:ubuntu/26.04/cloud"
 }
 
-variable "node_pools" {
-  description = "VM node pools and their resource allocation."
+variable "nodes" {
   type = map(object({
-    count  = number
+    role   = string # "control_plane" or "worker"
     cpu    = number
     memory = string
     disk   = string
+    ip     = string
   }))
-
-  default = {
-    controlplane = {
-      count  = 1
-      cpu    = 2
-      memory = "4GiB"
-      disk   = "30GiB"
-    }
-    worker = {
-      count  = 3
-      cpu    = 4
-      memory = "16GiB"
-      disk   = "50GiB"
-    }
-  }
-
-  validation {
-    condition = alltrue([
-      for pool in values(var.node_pools) :
-      pool.count >= 0 &&
-      pool.cpu >= 1 &&
-      can(regex("^[1-9][0-9]*(MiB|GiB)$", pool.memory)) &&
-      can(regex("^[1-9][0-9]*(MiB|GiB|TiB)$", pool.disk))
-    ])
-    error_message = "Each pool requires a non-negative count, at least one CPU, and valid memory/disk sizes."
-  }
 }
 
 variable "ssh_public_key" {
