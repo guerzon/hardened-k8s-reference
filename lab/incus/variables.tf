@@ -12,10 +12,23 @@ variable "nodes" {
     disk   = string
     ip     = string
   }))
+  validation {
+    condition = (
+      alltrue([for n in values(var.nodes) : contains(["control_plane", "worker"], n.role)]) &&
+      length([for n in values(var.nodes) : n if n.role == "control_plane"]) == 1
+    )
+    error_message = "Each node role must be control_plane or worker, with exactly one control_plane."
+  }
+}
+
+variable "ssh_user" {
+  description = "Unix account for SSH access."
+  type        = string
+  default     = "ubuntu"
 }
 
 variable "ssh_public_key" {
-  description = "SSH public key installed for the ubuntu user."
+  description = "SSH public key installed for the SSH user."
   type        = string
   sensitive   = true
 
