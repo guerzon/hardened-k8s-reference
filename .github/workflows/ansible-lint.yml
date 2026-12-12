@@ -1,0 +1,17 @@
+name: ansible-lint
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+
+  lint:
+    name: Ansible Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run ansible-lint
+        uses: ansible/ansible-lint@b5609548ec49df35aabb89b6cb71de8f398cd195 # v26
+        with:
+          setup_python: "true"
+          python_version: "3.14"

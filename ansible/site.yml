@@ -1,0 +1,3 @@
+---
+- name: Import hardning playbook
+  import_playbook: playbooks/harden.yml
