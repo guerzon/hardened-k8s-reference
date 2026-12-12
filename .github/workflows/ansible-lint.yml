@@ -8,6 +8,8 @@ jobs:
   lint:
     name: Ansible Lint
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v6
       - name: Run ansible-lint
@@ -15,3 +17,4 @@ jobs:
         with:
           setup_python: "true"
           python_version: "3.14"
+          working_directory: "ansible/"

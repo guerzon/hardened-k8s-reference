@@ -1,6 +1,7 @@
 #SPDX-License-Identifier: MIT-0
 ---
-- hosts: localhost
+- name: Run OS hardening
+  hosts: localhost
   remote_user: root
   roles:
-    - roles/os_hardening
+    - os_hardening
